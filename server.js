@@ -43,7 +43,7 @@ app.get('/', (req, res) => {
             <style>
                 body {
                     font-family: Arial, sans-serif;
-                    background-color: #f8fafc;
+                    background-color: #ecfdf5;
                     padding: 40px;
                     color: #1e293b;
                 }
@@ -152,6 +152,16 @@ app.get('/api/tasks', (req, res) => {
         environment: APP_ENV,
         totalTasks: tasks.length,
         tasks: tasks
+    });
+});
+
+// Health Check Endpoint - Version 2.0
+app.get('/api/health', (req, res) => {
+    res.json({
+        service: 'TaskFlow Cloud System',
+        version: '2.0.0',
+        status: 'Healthy',
+        uptimeSeconds: Math.floor(process.uptime())
     });
 });
 
